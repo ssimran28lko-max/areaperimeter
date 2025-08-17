@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Area & Perimeter Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        h1 {
+            color: #333;
+        }
+        button {
+            display: block;
+            width: 220px;
+            margin: 10px auto;
+            padding: 10px;
+            font-size: 16px;
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0b7dda;
+        }
+    </style>
+    <script>
+        function rectangleCalc() {
+            let length = parseFloat(prompt("Enter rectangle length:"));
+            let width = parseFloat(prompt("Enter rectangle width:"));
+            
+            if (isNaN(length) || isNaN(width) || length <= 0 || width <= 0) {
+                alert("Please enter valid positive numbers!");
+                return;
+            }
+
+            let area = length * width;
+            let perimeter = 2 * (length + width);
+
+            alert("Rectangle\nArea: " + area + "\nPerimeter: " + perimeter);
+        }
+
+        function squareCalc() {
+            let side = parseFloat(prompt("Enter square side:"));
+
+            if (isNaN(side) || side <= 0) {
+                alert("Please enter a valid positive number!");
+                return;
+            }
+
+            let area = side * side;
+            let perimeter = 4 * side;
+
+            alert("Square\nArea: " + area + "\nPerimeter: " + perimeter);
+        }
+
+        function circleCalc() {
+            let radius = parseFloat(prompt("Enter circle radius:"));
+
+            if (isNaN(radius) || radius <= 0) {
+                alert("Please enter a valid positive number!");
+                return;
+            }
+
+            let area = Math.PI * radius * radius;
+            let circumference = 2 * Math.PI * radius;
+
+            alert("Circle\nArea: " + area.toFixed(2) + "\nCircumference: " + circumference.toFixed(2));
+        }
+    </script>
+</head>
+<body>
+    <h1>Basic Area & Perimeter Calculator</h1>
+    <button onclick="rectangleCalc()">Rectangle: Area & Perimeter</button>
+    <button onclick="squareCalc()">Square: Area & Perimeter</button>
+    <button onclick="circleCalc()">Circle: Area & Circumference</button>
+</body>
+</html>
